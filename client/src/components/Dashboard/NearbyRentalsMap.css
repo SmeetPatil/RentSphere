@@ -1,34 +1,86 @@
-.nearby-map-section {
-  padding: 60px 20px;
-  max-width: 1400px;
+/* ============================================
+   NEARBY RENTALS MAP — NEO BRUTALIST
+   ============================================ */
+
+.nearby-rentals {
+  position: relative;
+  z-index: 1;
+  padding: 40px 24px 80px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
-.map-container-wrapper {
-  border-radius: 16px;
+.nearby-rentals__header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.nearby-rentals__title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  margin-bottom: 16px;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.nearby-rentals__subtitle {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+  max-width: 600px;
+  font-weight: 400;
+}
+
+.nearby-rentals__map-card {
+  background: var(--bg-card);
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: 8px 8px 0 var(--color-blue);
+  position: relative;
   overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
-  margin-bottom: 20px;
+  transition: var(--transition);
+}
+
+.nearby-rentals__map-card:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 6px 6px 0 var(--color-blue);
+}
+
+.nearby-rentals__map-accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--color-blue);
+  z-index: 400; /* Leaflet tile layer is usually 200/400 */
 }
 
 .nearby-map {
-  border-radius: 16px;
+  height: 500px;
+  width: 100%;
+  z-index: 1;
 }
 
 .map-notice {
-  background: #fef3c7;
-  border: 1px solid #fbbf24;
-  border-radius: 8px;
+  background: var(--color-yellow);
+  border: var(--border-width) solid var(--border-color);
   padding: 12px 16px;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: #92400e;
-  font-size: 0.95rem;
+  gap: 12px;
+  color: #000;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 4px 4px 0 var(--border-color);
+  text-transform: uppercase;
 }
 
-/* Custom Pin Icon - Pure CSS Approach */
+/* ---- Map Pins ---- */
 .custom-pin-icon {
   background: transparent !important;
   border: none !important;
@@ -36,458 +88,174 @@
 
 .custom-map-pin {
   position: relative;
-  width: 40px;
-  height: 50px;
+  width: 44px;
+  height: 54px;
   cursor: pointer;
-  transition: transform 0.2s ease;
+  transition: transform var(--transition);
 }
 
 .custom-map-pin:hover {
-  transform: scale(1.1);
+  transform: translate(2px, 2px);
 }
 
-/* Pin head - the circular top part */
 .pin-head {
   position: absolute;
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 36px;
-  height: 36px;
-  background: #000000;
-  border: 3px solid #ffffff;
-  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  background: var(--color-yellow);
+  border: var(--border-width) solid var(--border-color);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--shadow-card);
   z-index: 2;
 }
 
-/* Pin tail - the pointed bottom part */
 .pin-tail {
   position: absolute;
-  top: 30px;
+  top: 34px;
   left: 50%;
   transform: translateX(-50%);
   width: 0;
   height: 0;
   border-left: 8px solid transparent;
   border-right: 8px solid transparent;
-  border-top: 20px solid #000000;
+  border-top: 16px solid var(--border-color);
   z-index: 1;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
 }
 
 .pin-emoji {
   font-size: 20px;
   line-height: 1;
-  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
 }
 
-/* Override any Leaflet default styles */
-.leaflet-div-icon {
-  background: transparent !important;
-  border: none !important;
-  box-shadow: none !important;
-}
-
+/* Override Leaflet defaults */
+.leaflet-div-icon,
 .leaflet-marker-icon {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
 }
 
-/* User location marker */
 .user-location-marker {
   background: transparent !important;
   border: none !important;
 }
 
 .user-marker {
-  font-size: 30px;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
-  animation: pulse 2s ease-in-out infinite;
+  font-size: 24px;
+  filter: drop-shadow(2px 2px 0 var(--border-color));
 }
 
-@keyframes pulse {
-
-  0%,
-  100% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.1);
-  }
-}
-
-/* Tooltip styles */
+/* Tooltip & Popup overrides */
+.leaflet-popup-content-wrapper,
 .leaflet-tooltip {
-  background: white !important;
-  border: 2px solid #e2e8f0 !important;
-  border-radius: 12px !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2) !important;
+  border-radius: 0;
+  border: var(--border-width) solid var(--border-color) !important;
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 6px 6px 0 var(--color-blue) !important;
   padding: 0 !important;
-  opacity: 1 !important;
-  min-width: 220px !important;
-  min-height: 100px !important;
-  pointer-events: auto !important;
-  z-index: 1000 !important;
+  overflow: hidden !important;
+  font-family: var(--font-body) !important;
 }
 
-.leaflet-tooltip-top:before {
-  border-top-color: white !important;
-  bottom: -2px !important;
-}
-
+.leaflet-popup-tip-container,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-left:before,
 .leaflet-tooltip-right:before {
-  border-right-color: white !important;
-  left: -8px !important;
-  border-left: 8px solid transparent !important;
-  border-right: 8px solid white !important;
-  border-top: 8px solid transparent !important;
-  border-bottom: 8px solid transparent !important;
-}
-
-.leaflet-tooltip-right {
-  margin-left: 5px !important;
+  display: none !important; /* Hide the little triangle pointers for a cleaner brutalist look */
 }
 
 .rental-tooltip-content {
-  width: 220px !important;
-  min-height: 200px !important;
-  border-radius: 12px !important;
-  overflow: hidden !important;
-  background: white !important;
-  display: block !important;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
 }
 
 .tooltip-img {
-  width: 100% !important;
-  height: 120px !important;
-  object-fit: cover !important;
-  display: block !important;
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border-bottom: 2px solid var(--border-color);
 }
 
 .tooltip-placeholder {
-  width: 100% !important;
-  height: 120px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%) !important;
-  font-size: 3rem !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  background: var(--bg-card-hover);
 }
 
 .tooltip-info {
-  padding: 12px !important;
-  background: white !important;
-  display: block !important;
+  padding: 12px 16px;
 }
 
 .tooltip-info h4 {
-  font-size: 0.95rem !important;
-  font-weight: 700 !important;
-  color: #2d3748 !important;
-  margin: 0 0 5px 0 !important;
-  line-height: 1.3 !important;
-  display: block !important;
-}
-
-/* Add a small indicator for click-to-close */
-/* Remove the old hint styling */
-.tooltip-hint {
-  font-size: 0.75rem !important;
-  color: #a0aec0 !important;
-  font-weight: 400 !important;
-  text-align: center !important;
-  margin: 8px 0 0 0 !important;
-  padding: 6px 0 !important;
-  border-top: 1px solid #e2e8f0 !important;
-  font-style: italic !important;
+  margin: 0 0 4px 0;
+  font-size: 1rem;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
 .tooltip-owner {
-  font-size: 0.8rem !important;
-  color: #718096 !important;
-  margin: 0 0 5px 0 !important;
-  display: block !important;
+  margin: 0 0 8px 0;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  font-weight: 600;
 }
 
 .tooltip-price {
-  font-size: 1rem !important;
-  font-weight: bold !important;
-  color: #667eea !important;
-  margin: 0 0 10px 0 !important;
-  display: block !important;
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-red);
+}
+
+.tooltip-hint {
+  margin: 8px 0 0 0;
+  font-size: 0.7rem;
+  font-family: var(--font-mono);
+  color: var(--color-blue);
+  font-weight: 600;
 }
 
 .tooltip-view-btn {
-  width: 100% !important;
-  padding: 10px 15px !important;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
-  color: white !important;
-  border: none !important;
-  border-radius: 8px !important;
-  font-weight: 600 !important;
-  font-size: 14px !important;
-  cursor: pointer !important;
-  transition: all 0.3s ease !important;
-  display: block !important;
+  display: block;
+  width: 100%;
+  padding: 10px;
+  margin-top: 12px;
+  background: var(--color-green);
+  color: #000;
+  border: var(--border-width) solid var(--border-color);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition);
 }
 
 .tooltip-view-btn:hover {
-  transform: translateY(-2px) !important;
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4) !important;
+  transform: translate(1px, 1px);
+  box-shadow: var(--shadow-card);
 }
 
-/* Popup styles - Enhanced for rental cards */
-.leaflet-popup-content-wrapper {
-  border-radius: 12px !important;
-  padding: 0 !important;
-  background: white !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2) !important;
-  border: 2px solid #e2e8f0 !important;
-}
-
-.leaflet-popup-content {
-  margin: 0 !important;
-  min-width: 220px !important;
-  width: 220px !important;
-}
-
-.rental-popup-content {
-  width: 220px !important;
-  min-height: 200px !important;
-  border-radius: 12px !important;
-  overflow: hidden !important;
-  background: white !important;
-}
-
-/* Make tooltips smaller for preview mode */
-.tooltip-preview {
-  width: 200px !important;
-  min-height: 160px !important;
-}
-
-.tooltip-preview .tooltip-view-btn {
-  display: none !important;
-}
-
-.rental-popup-content {
-  padding: 15px;
-  background: white;
-}
-
-.rental-popup-content h3 {
-  margin: 0 0 8px 0;
-  font-size: 16px;
-  font-weight: bold;
-  color: #2d3748;
-}
-
-.popup-owner {
-  margin: 0 0 8px 0;
-  font-size: 13px;
-  color: #666;
-}
-
-.popup-price {
-  margin: 0 0 12px 0;
-  font-size: 18px;
-  font-weight: bold;
-  color: #667eea;
-}
-
-.popup-view-btn {
-  width: 100%;
-  padding: 10px 15px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
-  font-size: 14px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  white-space: nowrap;
-}
-
-.popup-view-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-}
-
-/* Loading state */
-.map-loading {
+.map-loading, .map-empty-state {
   text-align: center;
-  padding: 100px 20px;
-}
-
-.loading-spinner {
-  width: 50px;
-  height: 50px;
-  border: 4px solid #f3f4f6;
-  border-top: 4px solid #667eea;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin: 0 auto;
-}
-
-@keyframes spin {
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-.map-loading p {
-  color: #718096;
-  font-size: 1.1rem;
-  margin-top: 20px;
-}
-
-/* Error state */
-.map-error {
-  text-align: center;
-  padding: 100px 20px;
-}
-
-.error-icon {
-  font-size: 4rem;
-  display: block;
-  margin-bottom: 20px;
-}
-
-.map-error p {
-  color: #718096;
-  font-size: 1.1rem;
-}
-
-/* Empty state */
-.map-empty-state {
-  text-align: center;
-  padding: 40px 20px;
-  background: #f7fafc;
-  border-radius: 12px;
-  margin-top: 20px;
-}
-
-.empty-icon {
-  font-size: 3rem;
-  display: block;
-  margin-bottom: 15px;
-}
-
-.map-empty-state p {
-  color: #718096;
-  font-size: 1.1rem;
-  margin-bottom: 20px;
-}
-
-.browse-all-btn {
-  padding: 12px 24px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.browse-all-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-}
-
-/* Mobile responsive */
-@media (max-width: 768px) {
-  .nearby-map-section {
-    padding: 40px 15px;
-  }
-
-  .map-container-wrapper {
-    border-radius: 12px;
-  }
-
-  .map-container-wrapper .leaflet-container {
-    height: 300px !important;
-  }
-
-  .rental-tooltip-content {
-    width: 180px !important;
-  }
-
-  .tooltip-img {
-    height: 100px !important;
-  }
-
-  .custom-map-pin {
-    width: 32px;
-    height: 40px;
-  }
-
-  .pin-head {
-    width: 28px;
-    height: 28px;
-    border-width: 2px;
-  }
-
-  .pin-tail {
-    top: 24px;
-    border-left: 6px solid transparent;
-    border-right: 6px solid transparent;
-    border-top: 16px solid #000000;
-  }
-
-  .pin-emoji {
-    font-size: 16px;
-  }
-
-  /* Switch tooltip to top direction on mobile to prevent right-side cutoff */
-  .leaflet-tooltip-right {
-    margin-left: 0 !important;
-  }
-}
-
-@media (max-width: 480px) {
-  .section-title {
-    font-size: 1.5rem;
-  }
-
-  .section-subtitle {
-    font-size: 0.9rem;
-  }
-
-  .map-notice {
-    font-size: 0.85rem;
-    padding: 10px 12px;
-  }
-
-  .custom-map-pin {
-    width: 28px;
-    height: 36px;
-  }
-
-  .pin-head {
-    width: 24px;
-    height: 24px;
-    border-width: 2px;
-  }
-
-  .pin-tail {
-    top: 20px;
-    border-left: 5px solid transparent;
-    border-right: 5px solid transparent;
-    border-top: 14px solid #000000;
-  }
-
-  .pin-emoji {
-    font-size: 14px;
-  }
+  padding: 60px 20px;
+  background: var(--bg-card);
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  margin: 40px auto;
+  max-width: 600px;
 }

@@ -108,14 +108,14 @@ const Conversation = ({ user }) => {
                         maxWidth: '60%',
                         marginBottom: '8px',
                         padding: '6px 10px',
-                        borderRadius: '16px',
                         alignItems: 'flex-end',
                         alignSelf: isCurrentUser ? 'flex-end' : 'flex-start',
                         marginLeft: isCurrentUser ? 'auto' : '0',
                         marginRight: isCurrentUser ? '0' : 'auto',
-                        backgroundColor: isCurrentUser ? '#007bff' : '#e9ecef',
-                        color: isCurrentUser ? 'white' : '#333',
-                        flexDirection: isCurrentUser ? 'row-reverse' : 'row'
+                        backgroundColor: isCurrentUser ? '#0052cc' : '#f0f0f0',
+                        color: isCurrentUser ? 'white' : '#1a1a2e',
+                        flexDirection: isCurrentUser ? 'row-reverse' : 'row',
+                        border: '3px solid #1a1a2e'
                       };
 
                       return (
@@ -130,14 +130,13 @@ const Conversation = ({ user }) => {
                             style={{
                               width: '28px',
                               height: '28px',
-                              borderRadius: '50%',
                               margin: isCurrentUser ? '0 0 0 6px' : '0 6px 0 0',
-                              flexShrink: 0
+                              flexShrink: 0,
+                              border: '2px solid #1a1a2e'
                             }}
                           />
                           <div className="message-content" style={{
                             padding: '3px 6px',
-                            borderRadius: '10px',
                             backgroundColor: 'transparent'
                           }}>
                             {!isCurrentUser && (

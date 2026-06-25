@@ -22,45 +22,36 @@ const RentalBrowse = () => {
       if (navigator.geolocation) {
         navigator.geolocation.getCurrentPosition(
           (position) => {
-            console.log('Location obtained:', position.coords.latitude, position.coords.longitude);
             setUserLocation({
               lat: position.coords.latitude,
               lng: position.coords.longitude
             });
-            setError(null); // Clear any previous errors
+            setError(null);
           },
           (error) => {
-            console.error('Geolocation error:', error);
             let errorMessage = 'Location access is required to browse rentals in your area (15km radius).';
-            
             switch(error.code) {
               case error.PERMISSION_DENIED:
-                errorMessage = 'Location access was denied. Please enable location access in your browser settings and refresh the page.';
+                errorMessage = 'Location access was denied. Please enable location access.';
                 break;
               case error.POSITION_UNAVAILABLE:
-                errorMessage = 'Location information is unavailable. Please check your internet connection and try again.';
+                errorMessage = 'Location information is unavailable.';
                 break;
               case error.TIMEOUT:
-                errorMessage = 'Location request timed out. Please try again.';
+                errorMessage = 'Location request timed out.';
                 break;
               default:
-                errorMessage = 'An unknown error occurred while retrieving your location. Please try again.';
+                errorMessage = 'An unknown error occurred while retrieving your location.';
                 break;
             }
-            
             setError(errorMessage);
           },
-          {
-            enableHighAccuracy: true,
-            timeout: 10000,
-            maximumAge: 300000 // 5 minutes
-          }
+          { enableHighAccuracy: true, timeout: 10000, maximumAge: 300000 }
         );
       } else {
-        setError('Geolocation is not supported by this browser. Please use a modern browser to access rental listings.');
+        setError('Geolocation is not supported by this browser.');
       }
     };
-
     getLocation();
   }, []);
 
@@ -76,7 +67,6 @@ const RentalBrowse = () => {
         console.error('Error fetching categories:', err);
       }
     };
-
     fetchCategories();
   }, []);
 
@@ -106,7 +96,6 @@ const RentalBrowse = () => {
     }
   }, [userLocation, selectedCategory, selectedSubcategory]);
 
-  // Fetch listings when location or filters change
   useEffect(() => {
     if (userLocation) {
       fetchListings();
@@ -142,7 +131,6 @@ const RentalBrowse = () => {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         (position) => {
-          console.log('Location retry successful:', position.coords.latitude, position.coords.longitude);
           setUserLocation({
             lat: position.coords.latitude,
             lng: position.coords.longitude
@@ -151,30 +139,10 @@ const RentalBrowse = () => {
           setLoading(false);
         },
         (error) => {
-          console.error('Geolocation retry error:', error);
-          let errorMessage = 'Location access is still required to browse rentals.';
-          
-          // eslint-disable-next-line default-case
-          switch(error.code) {
-            case error.PERMISSION_DENIED:
-              errorMessage = 'Location access was denied. Please enable location access in your browser settings and try again.';
-              break;
-            case error.POSITION_UNAVAILABLE:
-              errorMessage = 'Location information is unavailable. Please check your internet connection.';
-              break;
-            case error.TIMEOUT:
-              errorMessage = 'Location request timed out. Please try again.';
-              break;
-          }
-          
-          setError(errorMessage);
+          setError('Location access denied.');
           setLoading(false);
         },
-        {
-          enableHighAccuracy: true,
-          timeout: 15000,
-          maximumAge: 60000 // 1 minute for retry
-        }
+        { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 }
       );
     }
   };
@@ -184,27 +152,15 @@ const RentalBrowse = () => {
       <div className="rentals-page">
         <div className="rentals-container">
           <div className="rentals-header">
-            <div className="header-left">
-              <h1 className="rentals-title">Browse Rentals</h1>
-            </div>
+            <h1 className="rentals-title">Browse Rentals</h1>
           </div>
           <div className="error">
             <h3>Location Required</h3>
             <p>{error}</p>
             <div style={{ marginTop: '20px' }}>
-              <button 
-                onClick={retryLocation}
-                className="submit-btn"
-                style={{ marginRight: '10px' }}
-              >
+              <button onClick={retryLocation} className="submit-btn" style={{ marginRight: '10px' }}>
                 🔄 Try Again
               </button>
-              <p style={{ fontSize: '14px', color: '#666', marginTop: '15px' }}>
-                <strong>How to enable location:</strong><br/>
-                • Click the location icon in your browser's address bar<br/>
-                • Select "Allow" for location access<br/>
-                • Refresh the page if needed
-              </p>
             </div>
           </div>
         </div>
@@ -215,20 +171,15 @@ const RentalBrowse = () => {
   return (
     <div className="rentals-page">
       <div className="rentals-container">
-        {/* Header */}
         <div className="rentals-header">
-          <div className="header-left">
-            <h1 className="rentals-title">
-              {selectedCategory ? `${selectedCategory.charAt(0).toUpperCase() + selectedCategory.slice(1)} Rentals` : 'Browse Rentals'}
-            </h1>
-          </div>
+          <h1 className="rentals-title">
+            {selectedCategory ? `${selectedCategory.charAt(0).toUpperCase() + selectedCategory.slice(1)} Rentals` : 'Browse Rentals'}
+          </h1>
           <div className="location-status">
-            <span className="location-icon">📍</span>
-            <span>Showing rentals within 15km</span>
+            📍 Showing rentals within 15km
           </div>
         </div>
 
-        {/* Filters */}
         {selectedCategory && (
           <div className="filters-section">
             <div className="filters-row">
@@ -272,7 +223,7 @@ const RentalBrowse = () => {
                   setSelectedCategory('');
                   setSelectedSubcategory('');
                 }}
-                style={{ background: '#f8f9fa', cursor: 'pointer' }}
+                style={{ background: 'var(--color-pink)' }}
               >
                 Clear Filters
               </button>
@@ -280,28 +231,12 @@ const RentalBrowse = () => {
           </div>
         )}
 
-        {/* Content */}
         {!selectedCategory ? (
-          // Show categories
           <div className="categories-section">
-            <h2 className="section-title">Choose a Category</h2>
-            <CategoryGrid 
-              categories={categories} 
-              onCategorySelect={handleCategorySelect}
-            />
+            <CategoryGrid categories={categories} onCategorySelect={handleCategorySelect} />
           </div>
         ) : (
-          // Show listings
           <div className="listings-section">
-            <h2 className="section-title">
-              Available Rentals
-              {listings.length > 0 && (
-                <span style={{ fontSize: '16px', fontWeight: 'normal', color: '#666', marginLeft: '10px' }}>
-                  ({listings.length} found)
-                </span>
-              )}
-            </h2>
-            
             {loading ? (
               <div className="loading">
                 <div className="loading-spinner"></div>
@@ -311,7 +246,6 @@ const RentalBrowse = () => {
               <div className="no-listings">
                 <h3>No rentals found</h3>
                 <p>There are no available rentals in this category within 15km of your location.</p>
-                <p>Try browsing other categories or check back later.</p>
               </div>
             ) : (
               <div className="listings-grid">

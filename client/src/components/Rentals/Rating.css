@@ -1,0 +1,103 @@
+/* ============================================
+   RATING MODAL — NEO BRUTALIST
+   ============================================ */
+
+.rating-modal { 
+  max-width: 600px; 
+  padding: 2rem; 
+  background: var(--bg-card); 
+  border: 4px solid var(--border-color); 
+  box-shadow: 8px 8px 0 var(--color-blue); 
+  position: relative; 
+}
+.rating-modal h2 { 
+  font-family: var(--font-heading); 
+  margin: 0 0 0.5rem 0; 
+  color: var(--text-primary); 
+  font-size: 1.5rem; 
+  font-weight: 700; 
+  text-transform: uppercase; 
+}
+.modal-subtitle { 
+  color: var(--text-secondary); 
+  font-family: var(--font-mono); 
+  font-size: 0.95rem; 
+  margin-bottom: 1.5rem; 
+  font-weight: 700;
+}
+
+/* ---- Rating Sections ---- */
+.rating-sections { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 1.5rem; 
+  margin-bottom: 2rem; 
+}
+.rating-section { 
+  background: var(--bg-card-hover); 
+  border: 4px solid var(--border-color); 
+  padding: 1.5rem; 
+  box-shadow: 4px 4px 0 var(--border-color); 
+}
+.rating-section h4 { 
+  font-family: var(--font-heading); 
+  margin: 0 0 0.25rem 0; 
+  color: var(--text-primary); 
+  font-size: 1.1rem; 
+  font-weight: 700; 
+  text-transform: uppercase; 
+}
+.rating-desc { 
+  font-family: var(--font-mono); 
+  font-size: 0.85rem; 
+  color: var(--text-secondary); 
+  margin: 0 0 1rem 0; 
+  font-weight: 700;
+}
+.rating-stars { 
+  display: flex; 
+  gap: 0.5rem; 
+}
+.rating-stars .star { 
+  font-size: 2rem; 
+  cursor: pointer; 
+  transition: transform var(--transition); 
+}
+.rating-stars .star:hover { 
+  transform: scale(1.2); 
+}
+.rating-stars .star.active { 
+  color: var(--color-yellow); 
+  text-shadow: 2px 2px 0 var(--border-color); 
+}
+
+/* ---- Textarea ---- */
+.review-textarea { 
+  width: 100%; 
+  padding: 1rem; 
+  border: 4px solid var(--border-color); 
+  font-family: var(--font-body); 
+  font-size: 1rem; 
+  resize: vertical; 
+  background: var(--bg-card); 
+  margin-bottom: 0.5rem; 
+}
+.review-textarea:focus { 
+  outline: none; 
+  box-shadow: 4px 4px 0 var(--color-pink); 
+}
+.char-count { 
+  display: block; 
+  text-align: right; 
+  font-family: var(--font-mono); 
+  font-size: 0.8rem; 
+  color: var(--text-secondary); 
+  font-weight: 700;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 640px) {
+  .rating-modal { padding: 1.5rem; }
+  .rating-modal h2 { font-size: 1.2rem; }
+  .rating-stars .star { font-size: 1.5rem; }
+}

@@ -15,13 +15,13 @@ const VerifiedBadge = ({ size = 20 }) => {
       }}
       title="Verified User"
     >
-      <circle cx="12" cy="12" r="10" fill="#10b981" />
+      <rect x="2" y="2" width="20" height="20" fill="var(--color-green)" stroke="var(--border-color)" strokeWidth="2" />
       <path
-        d="M9 12l2 2 4-4"
-        stroke="white"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
+        d="M8 12l3 3 5-6"
+        stroke="var(--border-color)"
+        strokeWidth="3"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
       />
     </svg>
   );

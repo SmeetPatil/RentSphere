@@ -12,7 +12,7 @@ const NearbyRentalsMap = () => {
   const [error, setError] = useState(null);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const [activeTooltip, setActiveTooltip] = useState(null);
-  const [clickedTooltip, setClickedTooltip] = useState(null); // Track clicked (persistent) tooltips
+  const [clickedTooltip, setClickedTooltip] = useState(null);
   const navigate = useNavigate();
 
   const getUserLocation = useCallback(() => {
@@ -63,11 +63,8 @@ const NearbyRentalsMap = () => {
         }
       });
       
-      console.log('Nearby listings response:', response.data);
-      
       if (response.data.success) {
         setNearbyListings(response.data.listings);
-        console.log('Set nearby listings:', response.data.listings);
       }
     } catch (error) {
       console.error('Error fetching nearby rentals:', error);
@@ -103,7 +100,6 @@ const NearbyRentalsMap = () => {
   const createCustomIcon = (listing) => {
     const emoji = getCategoryEmoji(listing.category);
     
-    // Pure CSS pin design - simple and reliable
     const iconHtml = `
       <div class="custom-map-pin">
         <div class="pin-head">
@@ -116,9 +112,9 @@ const NearbyRentalsMap = () => {
     return L.divIcon({
       className: 'custom-pin-icon',
       html: iconHtml,
-      iconSize: [40, 50],
-      iconAnchor: [20, 50],
-      popupAnchor: [0, -50]
+      iconSize: [44, 54],
+      iconAnchor: [22, 54],
+      popupAnchor: [0, -54]
     });
   };
 
@@ -128,10 +124,11 @@ const NearbyRentalsMap = () => {
 
   if (loading) {
     return (
-      <section className="nearby-map-section">
-        <h2 className="section-title">Rentals Near You</h2>
+      <section className="nearby-rentals">
+        <div className="nearby-rentals__header">
+          <h2 className="nearby-rentals__title">Rentals Near You</h2>
+        </div>
         <div className="map-loading">
-          <div className="loading-spinner"></div>
           <p>Finding rentals near you...</p>
         </div>
       </section>
@@ -140,10 +137,11 @@ const NearbyRentalsMap = () => {
 
   if (!userLocation) {
     return (
-      <section className="nearby-map-section">
-        <h2 className="section-title">Rentals Near You</h2>
+      <section className="nearby-rentals">
+        <div className="nearby-rentals__header">
+          <h2 className="nearby-rentals__title">Rentals Near You</h2>
+        </div>
         <div className="map-error">
-          <span className="error-icon">📍</span>
           <p>Unable to determine your location</p>
         </div>
       </section>
@@ -151,13 +149,15 @@ const NearbyRentalsMap = () => {
   }
 
   return (
-    <section className="nearby-map-section">
-      <h2 className="section-title">Rentals Near You</h2>
-      <p className="section-subtitle">
-        {nearbyListings.length > 0 
-          ? `Discover ${nearbyListings.length} items available nearby`
-          : 'No rentals found in your area'}
-      </p>
+    <section className="nearby-rentals">
+      <div className="nearby-rentals__header">
+        <h2 className="nearby-rentals__title">Rentals Near You</h2>
+        <p className="nearby-rentals__subtitle">
+          {nearbyListings.length > 0 
+            ? `Discover ${nearbyListings.length} items available nearby`
+            : 'No rentals found in your area'}
+        </p>
+      </div>
       
       {error && (
         <div className="map-notice">
@@ -165,15 +165,14 @@ const NearbyRentalsMap = () => {
         </div>
       )}
 
-      <div className="map-container-wrapper">
+      <div className="nearby-rentals__map-card">
+        <div className="nearby-rentals__map-accent"></div>
         <MapContainer
           center={[userLocation.latitude, userLocation.longitude]}
           zoom={12}
-          style={{ height: '500px', width: '100%' }}
           className="nearby-map"
           eventHandlers={{
             click: () => {
-              // Close all tooltips when clicking on empty map area
               setActiveTooltip(null);
               setClickedTooltip(null);
             }
@@ -202,10 +201,7 @@ const NearbyRentalsMap = () => {
             const lat = parseFloat(listing.latitude);
             const lng = parseFloat(listing.longitude);
             
-            if (isNaN(lat) || isNaN(lng)) {
-              console.warn('Invalid coordinates for listing:', listing.id);
-              return null;
-            }
+            if (isNaN(lat) || isNaN(lng)) return null;
             
             return (
               <Marker
@@ -214,32 +210,26 @@ const NearbyRentalsMap = () => {
                 icon={createCustomIcon(listing)}
                 eventHandlers={{
                   click: (e) => {
-                    // Prevent event bubbling
                     if (e.originalEvent) {
                       e.originalEvent.stopPropagation();
                     }
-                    
-                    
-                    // Toggle popup (stationary) on click
                     if (clickedTooltip === listing.id) {
                       setClickedTooltip(null);
                       e.target.closePopup();
                     } else {
                       setClickedTooltip(listing.id);
-                      setActiveTooltip(null); // Close any hover tooltip
-                      e.target.closeTooltip(); // Close hover tooltip
-                      e.target.openPopup(); // Open stationary popup
+                      setActiveTooltip(null);
+                      e.target.closeTooltip();
+                      e.target.openPopup();
                     }
                   },
                   mouseover: (e) => {
-                    // Show tooltip on hover only if no popup is open
                     if (clickedTooltip !== listing.id) {
                       setActiveTooltip(listing.id);
                       e.target.openTooltip();
                     }
                   },
                   mouseout: (e) => {
-                    // Hide tooltip on mouseout only if no popup is open
                     if (clickedTooltip !== listing.id) {
                       setActiveTooltip(null);
                       e.target.closeTooltip();
@@ -247,7 +237,6 @@ const NearbyRentalsMap = () => {
                   }
                 }}
               >
-                {/* Hover tooltip for preview */}
                 <Tooltip 
                   direction={isMobile ? "top" : "right"} 
                   offset={isMobile ? [0, -30] : [15, 0]} 
@@ -255,17 +244,11 @@ const NearbyRentalsMap = () => {
                   permanent={false}
                   interactive={false}
                 >
-                  <div className="rental-tooltip-content tooltip-preview">
+                  <div className="rental-tooltip-content">
                     {listing.images && listing.images.length > 0 ? (
-                      <img 
-                        src={listing.images[0]} 
-                        alt={listing.title}
-                        className="tooltip-img"
-                      />
+                      <img src={listing.images[0]} alt={listing.title} className="tooltip-img" />
                     ) : (
-                      <div className="tooltip-img tooltip-placeholder">
-                        {getCategoryEmoji(listing.category)}
-                      </div>
+                      <div className="tooltip-img tooltip-placeholder">{getCategoryEmoji(listing.category)}</div>
                     )}
                     <div className="tooltip-info">
                       <h4>{listing.title}</h4>
@@ -276,33 +259,18 @@ const NearbyRentalsMap = () => {
                   </div>
                 </Tooltip>
 
-                {/* Stationary popup for clicked state */}
-                <Popup 
-                  closeButton={true}
-                  autoClose={false}
-                  closeOnEscapeKey={true}
-                  className="rental-popup"
-                >
-                  <div className="rental-tooltip-content rental-popup-content">
+                <Popup closeButton={true} autoClose={false} closeOnEscapeKey={true}>
+                  <div className="rental-tooltip-content">
                     {listing.images && listing.images.length > 0 ? (
-                      <img 
-                        src={listing.images[0]} 
-                        alt={listing.title}
-                        className="tooltip-img"
-                      />
+                      <img src={listing.images[0]} alt={listing.title} className="tooltip-img" />
                     ) : (
-                      <div className="tooltip-img tooltip-placeholder">
-                        {getCategoryEmoji(listing.category)}
-                      </div>
+                      <div className="tooltip-img tooltip-placeholder">{getCategoryEmoji(listing.category)}</div>
                     )}
                     <div className="tooltip-info">
                       <h4>{listing.title}</h4>
                       <p className="tooltip-owner">by {listing.user_name}</p>
                       <p className="tooltip-price">₹{listing.price_per_day}/day</p>
-                      <button 
-                        onClick={() => handleViewListing(listing.id)}
-                        className="tooltip-view-btn"
-                      >
+                      <button onClick={() => handleViewListing(listing.id)} className="tooltip-view-btn">
                         View Details
                       </button>
                     </div>
@@ -316,12 +284,8 @@ const NearbyRentalsMap = () => {
 
       {nearbyListings.length === 0 && (
         <div className="map-empty-state">
-          <span className="empty-icon">🗺️</span>
           <p>No rentals found in your area</p>
-          <button 
-            className="browse-all-btn"
-            onClick={() => navigate('/rentals')}
-          >
+          <button className="tooltip-view-btn" onClick={() => navigate('/rentals')}>
             Browse All Rentals
           </button>
         </div>

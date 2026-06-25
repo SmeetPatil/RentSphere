@@ -86,8 +86,6 @@ const MyListings = () => {
     });
   };
 
-  // Removed placeholder images - only show actual uploaded images
-
   if (loading) {
     return (
       <div className="rentals-page">
@@ -109,7 +107,11 @@ const MyListings = () => {
           <div className="header-left">
             <h1 className="rentals-title">My Listings</h1>
           </div>
-          <Link to="/create-listing" className="new-message-btn">
+          <Link to="/create-listing" className="btn-brutal new-message-btn" style={{ 
+            background: 'var(--color-yellow)',
+            color: '#000',
+            textDecoration: 'none'
+          }}>
             + New Listing
           </Link>
         </div>
@@ -123,37 +125,100 @@ const MyListings = () => {
           )}
 
           {listings.length === 0 ? (
-            <div className="no-listings">
-              <h3>No listings yet</h3>
-              <p>You haven't created any rental listings yet.</p>
-              <Link to="/create-listing" className="start-conversation-btn">
+            <div className="no-listings" style={{
+              background: 'var(--bg-card)',
+              border: 'var(--border-width) solid var(--border-color)',
+              boxShadow: 'var(--shadow-card)',
+              padding: '40px',
+              textAlign: 'center',
+              fontFamily: 'var(--font-mono)'
+            }}>
+              <h3 style={{ fontFamily: 'var(--font-heading)', fontSize: '1.5rem', marginBottom: '16px' }}>No listings yet</h3>
+              <p style={{ marginBottom: '24px' }}>You haven't created any rental listings yet.</p>
+              <Link to="/create-listing" className="btn-brutal" style={{ 
+                background: 'var(--color-blue)', 
+                color: '#000',
+                textDecoration: 'none',
+                display: 'inline-block'
+              }}>
                 Create Your First Listing
               </Link>
             </div>
           ) : (
             <>
-              <div className="listings-stats">
-                <div className="stat-card">
-                  <div className="stat-number">{listings.length}</div>
-                  <div className="stat-label">Total Listings</div>
+              <div className="listings-stats" style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+                gap: '16px',
+                marginBottom: '32px'
+              }}>
+                <div className="stat-card" style={{
+                  background: 'var(--bg-card)',
+                  border: 'var(--border-width) solid var(--border-color)',
+                  boxShadow: '4px 4px 0 var(--color-blue)',
+                  padding: '16px',
+                  textAlign: 'center'
+                }}>
+                  <div className="stat-number" style={{
+                    fontSize: '2rem',
+                    fontWeight: 700,
+                    fontFamily: 'var(--font-heading)'
+                  }}>{listings.length}</div>
+                  <div className="stat-label" style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.9rem',
+                    textTransform: 'uppercase'
+                  }}>Total Listings</div>
                 </div>
-                <div className="stat-card">
-                  <div className="stat-number">
+                <div className="stat-card" style={{
+                  background: 'var(--bg-card)',
+                  border: 'var(--border-width) solid var(--border-color)',
+                  boxShadow: '4px 4px 0 var(--color-green)',
+                  padding: '16px',
+                  textAlign: 'center'
+                }}>
+                  <div className="stat-number" style={{
+                    fontSize: '2rem',
+                    fontWeight: 700,
+                    fontFamily: 'var(--font-heading)'
+                  }}>
                     {listings.filter(l => l.is_available).length}
                   </div>
-                  <div className="stat-label">Active</div>
+                  <div className="stat-label" style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.9rem',
+                    textTransform: 'uppercase'
+                  }}>Active</div>
                 </div>
-                <div className="stat-card">
-                  <div className="stat-number">
+                <div className="stat-card" style={{
+                  background: 'var(--bg-card)',
+                  border: 'var(--border-width) solid var(--border-color)',
+                  boxShadow: '4px 4px 0 var(--color-pink)',
+                  padding: '16px',
+                  textAlign: 'center'
+                }}>
+                  <div className="stat-number" style={{
+                    fontSize: '2rem',
+                    fontWeight: 700,
+                    fontFamily: 'var(--font-heading)'
+                  }}>
                     {listings.filter(l => !l.is_available).length}
                   </div>
-                  <div className="stat-label">Inactive</div>
+                  <div className="stat-label" style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.9rem',
+                    textTransform: 'uppercase'
+                  }}>Inactive</div>
                 </div>
               </div>
 
-              <div className="my-listings-grid">
+              <div className="my-listings-grid" style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+                gap: '24px'
+              }}>
                 {listings.map(listing => (
-                  <div key={listing.id} className="my-listing-card">
+                  <div key={listing.id} className="listing-card my-listing-card">
                     <div className="listing-image-container" style={{ position: 'relative' }}>
                       {listing.images && listing.images.length > 0 ? (
                         <img 
@@ -168,28 +233,43 @@ const MyListings = () => {
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          background: '#f3f4f6',
-                          color: '#9ca3af',
-                          fontSize: '14px'
+                          background: 'var(--bg-card-hover)',
+                          color: 'var(--text-secondary)',
+                          fontFamily: 'var(--font-mono)',
+                          fontSize: '14px',
+                          borderBottom: 'var(--border-width) solid var(--border-color)'
                         }}>
                           No image
                         </div>
                       )}
-                      <div className={`availability-badge ${listing.is_available ? 'active' : 'inactive'}`}>
-                        {listing.is_available ? 'Active' : 'Inactive'}
+                      <div className={`availability-badge ${listing.is_available ? 'active' : 'inactive'}`} style={{
+                        position: 'absolute',
+                        top: '12px',
+                        right: '12px',
+                        background: listing.is_available ? 'var(--color-green)' : 'var(--color-pink)',
+                        color: '#000',
+                        padding: '4px 8px',
+                        fontFamily: 'var(--font-mono)',
+                        fontWeight: 700,
+                        fontSize: '0.8rem',
+                        border: '4px solid #000',
+                        boxShadow: '2px 2px 0 var(--border-color)'
+                      }}>
+                        {listing.is_available ? 'ACTIVE' : 'INACTIVE'}
                       </div>
-                      {/* Image count indicator */}
                       {listing.images && listing.images.length > 1 && (
                         <div style={{
                           position: 'absolute',
-                          bottom: '8px',
-                          left: '8px',
-                          background: 'rgba(0, 0, 0, 0.7)',
-                          color: 'white',
+                          bottom: '12px',
+                          left: '12px',
+                          background: 'var(--bg-card)',
+                          color: 'var(--text-primary)',
                           padding: '4px 8px',
-                          borderRadius: '12px',
-                          fontSize: '12px',
-                          fontWeight: 'bold'
+                          fontFamily: 'var(--font-mono)',
+                          fontSize: '0.8rem',
+                          fontWeight: 700,
+                          border: '4px solid #000',
+                          boxShadow: '2px 2px 0 var(--border-color)'
                         }}>
                           📸 {listing.images.length}
                         </div>
@@ -197,64 +277,117 @@ const MyListings = () => {
                     </div>
                     
                     <div className="listing-content">
-                      <h3 className="listing-title">{listing.title}</h3>
-                      
-                      <div className="listing-meta">
+                      <div className="listing-header">
+                        <h3 className="listing-title">{listing.title}</h3>
                         <div className="listing-price">
-                          {formatPrice(listing.price_per_day)}/day
-                        </div>
-                        <div className="listing-category">
-                          {listing.category.charAt(0).toUpperCase() + listing.category.slice(1)}
+                          {formatPrice(listing.price_per_day)}<span className="price-period">/day</span>
                         </div>
                       </div>
                       
-                      <div className="listing-stats">
+                      <div className="listing-category" style={{
+                        display: 'inline-block',
+                        background: 'var(--bg-card-hover)',
+                        padding: '2px 8px',
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.8rem',
+                        border: '4px solid #000',
+                        marginBottom: '12px'
+                      }}>
+                        {listing.category.charAt(0).toUpperCase() + listing.category.slice(1)}
+                      </div>
+                      
+                      <div className="listing-stats" style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: '0.8rem',
+                        borderBottom: '2px solid var(--border-color)',
+                        paddingBottom: '12px',
+                        marginBottom: '12px'
+                      }}>
                         <div className="stat">
-                          <span className="stat-label">Rating:</span>
-                          <span className="stat-value">
+                          <span style={{color: 'var(--color-orange)'}}>
                             {parseFloat(listing.average_rating) > 0 
                               ? `⭐ ${parseFloat(listing.average_rating).toFixed(1)} (${listing.rating_count})`
-                              : 'No ratings yet'
+                              : 'No ratings'
                             }
                           </span>
                         </div>
                         <div className="stat">
-                          <span className="stat-label">Created:</span>
-                          <span className="stat-value">{formatDate(listing.created_at)}</span>
+                          <span>{formatDate(listing.created_at)}</span>
                         </div>
                       </div>
                       
-                      <div className="listing-description">
-                        {listing.description.length > 100 
-                          ? `${listing.description.substring(0, 100)}...`
+                      <div className="listing-description" style={{
+                        fontSize: '0.9rem',
+                        marginBottom: '16px',
+                        lineHeight: 1.5,
+                        color: 'var(--text-secondary)'
+                      }}>
+                        {listing.description.length > 80 
+                          ? `${listing.description.substring(0, 80)}...`
                           : listing.description
                         }
                       </div>
                       
-                      <div className="listing-actions">
+                      <div className="listing-actions" style={{
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        gap: '8px'
+                      }}>
                         <button
                           onClick={() => toggleAvailability(listing.id, listing.is_available)}
-                          className={`availability-btn ${listing.is_available ? 'deactivate' : 'activate'}`}
+                          className="btn-brutal"
+                          style={{
+                            flex: '1',
+                            background: listing.is_available ? 'var(--color-yellow)' : 'var(--color-green)',
+                            color: '#000',
+                            padding: '8px',
+                            fontSize: '0.85rem'
+                          }}
                         >
                           {listing.is_available ? 'Deactivate' : 'Activate'}
                         </button>
                         <Link 
                           to={`/rental/${listing.id}`}
-                          className="view-btn"
+                          className="btn-brutal"
+                          style={{
+                            flex: '1',
+                            background: 'var(--color-blue)',
+                            color: '#000',
+                            padding: '8px',
+                            fontSize: '0.85rem',
+                            textAlign: 'center',
+                            textDecoration: 'none'
+                          }}
                         >
                           View
                         </Link>
                         <Link 
                           to={`/edit-listing/${listing.id}`}
-                          className="view-btn"
-                          style={{ background: '#ea580c' }}
+                          className="btn-brutal"
+                          style={{ 
+                            flex: '1',
+                            background: 'var(--color-orange)',
+                            color: '#000',
+                            padding: '8px',
+                            fontSize: '0.85rem',
+                            textAlign: 'center',
+                            textDecoration: 'none'
+                          }}
                         >
                           Edit
                         </Link>
                         <button
                           onClick={() => deleteListing(listing.id, listing.title)}
-                          className="availability-btn deactivate"
-                          style={{ background: '#dc2626' }}
+                          className="btn-brutal"
+                          style={{ 
+                            flex: '1',
+                            background: 'var(--color-pink)',
+                            color: '#000',
+                            padding: '8px',
+                            fontSize: '0.85rem'
+                          }}
                         >
                           Delete
                         </button>

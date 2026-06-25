@@ -97,7 +97,7 @@ function App() {
 
   return (
     <Router>
-      <div className="App">
+      <div className="App" data-theme="light">
         <AnimatedBackground />
         {/* Show Navbar for authenticated users */}
         {user && <Navbar user={user} />}
@@ -375,21 +375,23 @@ function PhoneLoginPage() {
         <div className="tagline">Sign in with your phone number</div>
 
         {/* Step Indicator */}
-        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '2rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '2rem', gap: '0.5rem' }}>
           {[1, 2, 3].map(step => (
             <div
               key={step}
               style={{
-                width: '30px',
-                height: '30px',
-                borderRadius: '50%',
-                background: step < currentStep ? '#48bb78' : step === currentStep ? '#dc2626' : '#e2e8f0',
+                width: '32px',
+                height: '32px',
+                border: '4px solid #000',
+                background: step < currentStep ? '#00C853' : step === currentStep ? '#FF5C00' : '#FFFDF5',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                margin: '0 0.5rem',
+                fontFamily: "'Space Mono', monospace",
                 fontWeight: 'bold',
-                color: step <= currentStep ? 'white' : '#666'
+                fontSize: '0.85rem',
+                color: step <= currentStep ? 'white' : '#1A1A1A',
+                boxShadow: step === currentStep ? '4px 4px 0 #000' : '2px 2px 0 #000'
               }}
             >
               {step}
@@ -401,7 +403,7 @@ function PhoneLoginPage() {
         {currentStep === 1 && (
           <div>
             <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-              <label style={{ display: 'block', marginBottom: '0.5rem', color: '#333', fontWeight: '500' }}>
+              <label style={{ display: 'block', marginBottom: '0.5rem', color: '#1A1A1A', fontWeight: '700', fontFamily: "'Space Mono', monospace", fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 Enter your phone number
               </label>
               <div style={{ display: 'flex', gap: '0.5rem' }}>
@@ -410,13 +412,14 @@ function PhoneLoginPage() {
                   value="+91"
                   readOnly
                   style={{
-                    background: '#f7fafc',
-                    border: '2px solid #e2e8f0',
-                    borderRadius: '8px',
+                    background: '#F5F0E8',
+                    border: '4px solid #000',
                     padding: '12px',
+                    fontFamily: "'Space Mono', monospace",
                     fontSize: '16px',
                     width: '80px',
-                    textAlign: 'center'
+                    textAlign: 'center',
+                    fontWeight: '700'
                   }}
                 />
                 <input
@@ -429,13 +432,13 @@ function PhoneLoginPage() {
                   style={{
                     flex: 1,
                     padding: '12px',
-                    border: '2px solid #e2e8f0',
-                    borderRadius: '8px',
+                    border: '4px solid #000',
+                    fontFamily: "'Inter', sans-serif",
                     fontSize: '16px',
-                    transition: 'border-color 0.3s ease'
+                    background: '#FFFFFF'
                   }}
-                  onFocus={(e) => e.target.style.borderColor = '#dc2626'}
-                  onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
+                  onFocus={(e) => e.target.style.boxShadow = '6px 6px 0 #000'}
+                  onBlur={(e) => e.target.style.boxShadow = 'none'}
                 />
               </div>
             </div>
@@ -446,7 +449,7 @@ function PhoneLoginPage() {
               style={{ marginBottom: '1rem' }}
             >
               {loading ? (
-                <div style={{ display: 'inline-block', width: '20px', height: '20px', border: '2px solid #ffffff', borderRadius: '50%', borderTopColor: 'transparent', animation: 'spin 1s ease-in-out infinite' }}></div>
+                <div style={{ display: 'inline-block', width: '20px', height: '20px', border: '3px solid #ffffff', borderTopColor: 'transparent', animation: 'spin 1s linear infinite' }}></div>
               ) : (
                 'Send OTP'
               )}
@@ -458,7 +461,7 @@ function PhoneLoginPage() {
         {currentStep === 2 && (
           <div>
             <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-              <label style={{ display: 'block', marginBottom: '0.5rem', color: '#333', fontWeight: '500' }}>
+              <label style={{ display: 'block', marginBottom: '0.5rem', color: '#1A1A1A', fontWeight: '700', fontFamily: "'Space Mono', monospace", fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 Enter OTP
               </label>
               <input
@@ -471,17 +474,19 @@ function PhoneLoginPage() {
                 style={{
                   width: '100%',
                   padding: '12px',
-                  border: '2px solid #e2e8f0',
-                  borderRadius: '8px',
+                  border: '4px solid #000',
+                  fontFamily: "'Space Mono', monospace",
                   fontSize: '16px',
-                  transition: 'border-color 0.3s ease'
+                  background: '#FFFFFF',
+                  letterSpacing: '8px',
+                  textAlign: 'center'
                 }}
-                onFocus={(e) => e.target.style.borderColor = '#dc2626'}
-                onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
+                onFocus={(e) => e.target.style.boxShadow = '6px 6px 0 #000'}
+                onBlur={(e) => e.target.style.boxShadow = 'none'}
               />
             </div>
             {timerActive && (
-              <div style={{ color: '#666', fontSize: '0.9rem', marginBottom: '1rem' }}>
+              <div style={{ color: '#6B7280', fontSize: '0.85rem', marginBottom: '1rem', fontFamily: "'Space Mono', monospace" }}>
                 Resend OTP in {formatTime(timeLeft)}
               </div>
             )}
@@ -492,7 +497,7 @@ function PhoneLoginPage() {
               style={{ marginBottom: '1rem' }}
             >
               {loading ? (
-                <div style={{ display: 'inline-block', width: '20px', height: '20px', border: '2px solid #ffffff', borderRadius: '50%', borderTopColor: 'transparent', animation: 'spin 1s ease-in-out infinite' }}></div>
+                <div style={{ display: 'inline-block', width: '20px', height: '20px', border: '3px solid #ffffff', borderTopColor: 'transparent', animation: 'spin 1s linear infinite' }}></div>
               ) : (
                 'Verify OTP'
               )}
@@ -511,7 +516,7 @@ function PhoneLoginPage() {
         {currentStep === 3 && (
           <div>
             <div style={{ marginBottom: '1.5rem', textAlign: 'left' }}>
-              <label style={{ display: 'block', marginBottom: '0.5rem', color: '#333', fontWeight: '500' }}>
+              <label style={{ display: 'block', marginBottom: '0.5rem', color: '#1A1A1A', fontWeight: '700', fontFamily: "'Space Mono', monospace", fontSize: '0.85rem', textTransform: 'uppercase', letterSpacing: '0.5px' }}>
                 Enter your name
               </label>
               <input
@@ -523,13 +528,13 @@ function PhoneLoginPage() {
                 style={{
                   width: '100%',
                   padding: '12px',
-                  border: '2px solid #e2e8f0',
-                  borderRadius: '8px',
+                  border: '4px solid #000',
+                  fontFamily: "'Inter', sans-serif",
                   fontSize: '16px',
-                  transition: 'border-color 0.3s ease'
+                  background: '#FFFFFF'
                 }}
-                onFocus={(e) => e.target.style.borderColor = '#dc2626'}
-                onBlur={(e) => e.target.style.borderColor = '#e2e8f0'}
+                onFocus={(e) => e.target.style.boxShadow = '6px 6px 0 #000'}
+                onBlur={(e) => e.target.style.boxShadow = 'none'}
               />
             </div>
             <button
@@ -539,7 +544,7 @@ function PhoneLoginPage() {
               style={{ marginBottom: '1rem' }}
             >
               {loading ? (
-                <div style={{ display: 'inline-block', width: '20px', height: '20px', border: '2px solid #ffffff', borderRadius: '50%', borderTopColor: 'transparent', animation: 'spin 1s ease-in-out infinite' }}></div>
+                <div style={{ display: 'inline-block', width: '20px', height: '20px', border: '3px solid #ffffff', borderTopColor: 'transparent', animation: 'spin 1s linear infinite' }}></div>
               ) : (
                 'Complete Registration'
               )}
@@ -550,12 +555,14 @@ function PhoneLoginPage() {
         {/* Error and Success Messages */}
         {error && (
           <div style={{
-            background: '#fed7d7',
-            color: '#c53030',
+            background: '#FF4081',
+            color: 'white',
             padding: '0.75rem',
-            borderRadius: '8px',
+            border: '4px solid #000',
             marginBottom: '1rem',
-            fontSize: '0.9rem'
+            fontSize: '0.9rem',
+            fontFamily: "'Space Grotesk', sans-serif",
+            fontWeight: '700'
           }}>
             {error}
           </div>
@@ -563,19 +570,21 @@ function PhoneLoginPage() {
 
         {success && (
           <div style={{
-            background: '#c6f6d5',
-            color: '#2f855a',
+            background: '#00C853',
+            color: 'white',
             padding: '0.75rem',
-            borderRadius: '8px',
+            border: '4px solid #000',
             marginBottom: '1rem',
-            fontSize: '0.9rem'
+            fontSize: '0.9rem',
+            fontFamily: "'Space Grotesk', sans-serif",
+            fontWeight: '700'
           }}>
             {success}
           </div>
         )}
 
-        <div className="footer" style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '2px solid rgba(255, 255, 255, 0.3)' }}>
-          <a href="/login" style={{ color: '#dc2626', textDecoration: 'none' }}>
+        <div className="footer" style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '4px solid #000' }}>
+          <a href="/login" style={{ color: '#FF5C00', textDecoration: 'none', fontFamily: "'Space Grotesk', sans-serif", fontWeight: '700', textTransform: 'uppercase', fontSize: '0.85rem' }}>
             ← Back to login options
           </a>
         </div>

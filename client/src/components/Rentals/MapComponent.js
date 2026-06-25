@@ -41,15 +41,17 @@ const MapComponent = ({
           display: 'flex', 
           alignItems: 'center', 
           justifyContent: 'center',
-          background: '#fef2f2',
-          border: '2px solid #fecaca',
-          borderRadius: '8px',
-          color: '#dc2626'
+          background: 'var(--color-pink)',
+          border: '4px solid #000',
+          boxShadow: '4px 4px 0 #000',
+          color: '#000',
+          fontWeight: '700',
+          fontFamily: 'var(--font-mono)'
         }}
       >
         <div style={{ textAlign: 'center' }}>
-          <div style={{ fontSize: '20px', marginBottom: '8px' }}>📍</div>
-          <div style={{ fontSize: '14px' }}>Location unavailable</div>
+          <div style={{ fontSize: '24px', marginBottom: '8px' }}>📍</div>
+          <div style={{ fontSize: '14px', textTransform: 'uppercase' }}>Location unavailable</div>
         </div>
       </div>
     );
@@ -58,13 +60,13 @@ const MapComponent = ({
   const position = [lat, lng];
 
   return (
-    <div className={`map-container ${className}`} style={{ position: 'relative' }}>
+    <div className={`map-container ${className}`} style={{ position: 'relative', marginBottom: '1rem' }}>
       <div 
         style={{ 
           height, 
           width: '100%',
-          border: '2px solid #e2e8f0',
-          borderRadius: '8px',
+          border: '4px solid #000',
+          boxShadow: '6px 6px 0 #000',
           overflow: 'hidden',
           position: 'relative'
         }}
@@ -87,7 +89,7 @@ const MapComponent = ({
           />
           <Marker position={position} icon={redIcon}>
             <Popup>
-              <div style={{ textAlign: 'center' }}>
+              <div style={{ textAlign: 'center', fontFamily: 'var(--font-mono)' }}>
                 <strong>{title}</strong><br />
                 <small>{lat.toFixed(4)}, {lng.toFixed(4)}</small>
               </div>
@@ -99,15 +101,17 @@ const MapComponent = ({
       {showControls && (
         <div style={{
           position: 'absolute',
-          top: '8px',
-          right: '8px',
-          background: 'rgba(255, 255, 255, 0.9)',
-          padding: '4px 8px',
-          borderRadius: '4px',
+          top: '12px',
+          right: '12px',
+          background: 'var(--color-yellow)',
+          padding: '8px 12px',
+          border: '4px solid #000',
+          boxShadow: '2px 2px 0 #000',
           fontSize: '12px',
-          color: '#666',
-          zIndex: 1000,
-          boxShadow: '0 2px 4px rgba(0,0,0,0.2)'
+          color: '#000',
+          fontWeight: '700',
+          fontFamily: 'var(--font-mono)',
+          zIndex: 1000
         }}>
           📍 {title}
         </div>

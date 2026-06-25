@@ -1,314 +1,228 @@
-.featured-carousel-section {
-  padding: 60px 20px;
-  max-width: 1400px;
+/* ============================================
+   FEATURED RENTALS CAROUSEL — NEO BRUTALIST
+   ============================================ */
+
+.featured-rentals {
+  position: relative;
+  z-index: 1;
+  padding: 80px 24px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
-.section-title {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: #1a202c;
+.featured-rentals__header {
   text-align: center;
-  margin-bottom: 10px;
-}
-
-.section-subtitle {
-  font-size: 1.1rem;
-  color: #718096;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   margin-bottom: 40px;
 }
 
-.featured-carousel {
-  padding: 20px 0 60px;
+.featured-rentals__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  margin-bottom: 16px;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.featured-rentals__subtitle {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  max-width: 600px;
+  font-weight: 700;
+}
+
+.featured-rentals__swiper {
+  width: 100%;
+  padding: 40px 20px;
+  overflow: visible;
+}
+
+.featured-rentals__swiper .swiper-slide {
+  height: auto;
+  transition: opacity 0.4s ease;
+}
+
+.featured-rentals__swiper .swiper-slide:not(.swiper-slide-active) {
+  opacity: 0.7;
 }
 
 .rental-card {
-  background: white;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
-  cursor: pointer;
   height: 100%;
   display: flex;
   flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 4px solid var(--border-color);
+  box-shadow: 6px 6px 0 var(--border-color);
+  transition: transform var(--transition), box-shadow var(--transition);
+  cursor: pointer;
 }
 
 .rental-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  transform: translate(2px, 2px);
+  box-shadow: 4px 4px 0 var(--color-green);
 }
 
-.card-image-container {
+.swiper-slide-active .rental-card {
+  box-shadow: 8px 8px 0 var(--color-green);
+}
+
+.swiper-slide-active .rental-card:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 6px 6px 0 var(--color-green);
+}
+
+.rental-card__accent {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: var(--color-green);
+  z-index: 2;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.rental-card__image-wrapper {
   position: relative;
   width: 100%;
-  height: 220px;
+  height: 200px;
+  border-bottom: 4px solid var(--border-color);
   overflow: hidden;
-  background: #f7fafc;
+  background: var(--bg-card-hover);
 }
 
-.card-image {
+.rental-card__image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s ease;
+  object-fit: contain;
+  padding: 20px;
 }
 
-.rental-card:hover .card-image {
-  transform: scale(1.05);
-}
-
-.card-image-placeholder {
+.rental-card__placeholder {
   width: 100%;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
   font-size: 3rem;
+  background: var(--color-yellow);
 }
 
-.card-badge {
+.rental-card__badge {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
+  top: 16px;
+  right: 16px;
+  background: var(--color-yellow);
+  color: #000;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
   padding: 6px 12px;
-  border-radius: 20px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #667eea;
-  text-transform: capitalize;
-  z-index: 10;
-  pointer-events: none;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: var(--border-width) solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  z-index: 2;
 }
 
-.card-content {
-  padding: 20px;
+.rental-card__content {
   flex: 1;
   display: flex;
   flex-direction: column;
+  padding: 20px 24px;
 }
 
-.card-title {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #2d3748;
-  margin: 0 0 10px 0;
-  line-height: 1.3;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+.rental-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin-bottom: 12px;
 }
 
-.card-description {
-  font-size: 0.95rem;
-  color: #718096;
-  margin: 0 0 20px 0;
+.rental-card__desc {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
   line-height: 1.5;
   flex: 1;
+  margin-bottom: 20px;
+  font-weight: 700;
 }
 
-.card-footer {
+.rental-card__footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 15px;
-  border-top: 1px solid #e2e8f0;
+  padding: 16px;
+  border-top: 4px solid var(--border-color);
+  background: var(--bg-card-hover);
 }
 
-.card-price {
-  scale: 0.69;
+.rental-card__price-tag {
   display: flex;
   align-items: baseline;
-  gap: 4px;
+  gap: 6px;
 }
 
-.price-amount {
-  font-size: 1.5rem;
+.rental-card__price {
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: var(--color-red);
+}
+
+.rental-card__period {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   font-weight: 700;
-  color: #667eea;
+  color: var(--text-primary);
+  text-transform: uppercase;
 }
 
-.price-period {
-  font-size: 0.9rem;
-  color: #a0aec0;
-}
-
-.card-owner {
+.rental-card__owner {
   display: flex;
   align-items: center;
-  gap: 8px;
-  min-width: 0;
-  overflow: visible;
+  gap: 12px;
 }
 
-.owner-avatar {
+.rental-card__owner-avatar {
   width: 32px;
   height: 32px;
-  border-radius: 50%;
+  border: var(--border-width) solid var(--border-color);
   object-fit: cover;
-  border: 2px solid #e2e8f0;
+  border-radius: 0; /* Removing circles for brutalist look */
+  box-shadow: var(--shadow-card);
 }
 
-.owner-name {
-  scale: 0.8;
-  font-size: 0.9rem;
-  color: #4a5568;
-  font-weight: 500;
-  max-width: 120px;
-  overflow: visible;
-  white-space: normal;
-  word-break: break-word;
-  line-height: 1.2;
-}
-
-/* Swiper customization */
-.featured-carousel .swiper-button-next,
-.featured-carousel .swiper-button-prev {
-  color: #667eea;
-  background: white;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.featured-carousel .swiper-button-next:after,
-.featured-carousel .swiper-button-prev:after {
-  font-size: 20px;
+.rental-card__owner-name {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
   font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-primary);
 }
 
-.featured-carousel .swiper-pagination-bullet {
-  background: #cbd5e0;
-  opacity: 1;
-  width: 10px;
-  height: 10px;
-}
-
-.featured-carousel .swiper-pagination-bullet-active {
-  background: #667eea;
-  width: 24px;
-  border-radius: 5px;
-}
-
-/* Loading state */
-.carousel-loading {
+.carousel-loading, .carousel-empty {
   text-align: center;
-  padding: 80px 20px;
-}
-
-.loading-spinner {
-  width: 50px;
-  height: 50px;
-  border: 4px solid #e2e8f0;
-  border-top-color: #667eea;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin: 0 auto 20px;
-}
-
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.carousel-loading p {
-  color: #718096;
-  font-size: 1.1rem;
-}
-
-/* Empty state */
-.carousel-empty {
-  text-align: center;
-  padding: 80px 20px;
-}
-
-.empty-icon {
-  font-size: 4rem;
-  display: block;
-  margin-bottom: 20px;
-}
-
-.carousel-empty p {
-  color: #718096;
-  font-size: 1.1rem;
-}
-
-/* Tablet */
-@media (max-width: 1024px) {
-  .section-title {
-    font-size: 2rem;
-  }
-  
-  .section-subtitle {
-    font-size: 1rem;
-  }
-}
-
-/* Mobile */
-@media (max-width: 768px) {
-  .featured-carousel-section {
-    padding: 40px 15px;
-  }
-  
-  .section-title {
-    font-size: 1.75rem;
-  }
-  
-  .section-subtitle {
-    font-size: 0.95rem;
-    margin-bottom: 30px;
-  }
-  
-  .card-image-container {
-    height: 180px;
-  }
-  
-  .card-content {
-    padding: 15px;
-  }
-  
-  .card-title {
-    font-size: 1.1rem;
-  }
-  
-  .card-description {
-    font-size: 0.9rem;
-  }
-  
-  .featured-carousel .swiper-button-next,
-  .featured-carousel .swiper-button-prev {
-    width: 36px;
-    height: 36px;
-  }
-  
-  .featured-carousel .swiper-button-next:after,
-  .featured-carousel .swiper-button-prev:after {
-    font-size: 16px;
-  }
-}
-
-@media (max-width: 480px) {
-  .section-title {
-    font-size: 1.5rem;
-  }
-  
-  .card-footer {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-  
-  .owner-name {
-    max-width: 100%;
-    overflow: visible;
-    white-space: normal;
-  }
+  padding: 60px 20px;
+  background: var(--bg-card);
+  border: 4px solid var(--border-color);
+  box-shadow: 8px 8px 0 var(--border-color);
+  margin: 40px auto;
+  max-width: 600px;
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  font-weight: 900;
 }

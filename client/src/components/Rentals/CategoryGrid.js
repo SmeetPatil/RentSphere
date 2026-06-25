@@ -17,13 +17,20 @@ const CategoryGrid = ({ categories, onCategorySelect }) => {
     controllers: '🎮'
   };
 
+  const colors = [
+    'var(--color-orange)',
+    'var(--color-blue)',
+    'var(--color-green)',
+    'var(--color-yellow)',
+    'var(--color-pink)',
+    'var(--color-purple)'
+  ];
+
   const getCategoryIcon = (categoryName) => {
-    return categoryIcons[categoryName] || '📦';
+    return categoryIcons[categoryName.toLowerCase()] || '📦';
   };
 
   const getCategoryCount = (category) => {
-    // This would typically come from the API
-    // For now, we'll show placeholder counts
     if (category.subcategories) {
       return `${category.subcategories.length} types`;
     }
@@ -32,20 +39,23 @@ const CategoryGrid = ({ categories, onCategorySelect }) => {
 
   return (
     <div className="categories-grid">
-      {categories.map(category => (
+      {categories.map((category, idx) => (
         <div
           key={category.name}
           className="category-card"
           onClick={() => onCategorySelect(category.name)}
+          style={{ '--card-color': colors[idx % colors.length] }}
         >
-          <span className="category-icon">
+          <div className="category-card__icon">
             {getCategoryIcon(category.name)}
-          </span>
-          <div className="category-name">
-            {category.displayName}
           </div>
-          <div className="category-count">
-            {getCategoryCount(category)}
+          <div className="category-card__content">
+            <div className="category-name">
+              {category.displayName}
+            </div>
+            <div className="category-count">
+              {getCategoryCount(category)}
+            </div>
           </div>
         </div>
       ))}

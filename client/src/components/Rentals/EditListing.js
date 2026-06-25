@@ -373,16 +373,17 @@ const EditListing = () => {
                   {formData.images.map((imageUrl, index) => (
                     <div key={index} style={{
                       position: 'relative',
-                      border: '2px solid #e2e8f0',
-                      borderRadius: '8px',
-                      overflow: 'hidden'
+                      border: 'var(--border-width) solid var(--border-color)',
+                      boxShadow: '4px 4px 0 var(--border-color)',
+                      overflow: 'hidden',
+                      background: 'var(--bg-card)'
                     }}>
                       <img
                         src={imageUrl}
                         alt={`Current ${index + 1}`}
                         style={{
                           width: '100%',
-                          height: '120px',
+                          height: '140px',
                           objectFit: 'cover'
                         }}
                       />
@@ -391,11 +392,14 @@ const EditListing = () => {
                         bottom: '0',
                         left: '0',
                         right: '0',
-                        background: 'rgba(0,0,0,0.7)',
-                        color: 'white',
-                        padding: '4px',
-                        fontSize: '12px',
-                        textAlign: 'center'
+                        background: 'var(--text-primary)',
+                        color: 'var(--bg-card)',
+                        padding: '6px',
+                        fontSize: '0.8rem',
+                        fontFamily: 'var(--font-mono)',
+                        fontWeight: 700,
+                        textAlign: 'center',
+                        borderTop: '2px solid var(--border-color)'
                       }}>
                         Current Image {index + 1}
                       </div>
@@ -416,11 +420,12 @@ const EditListing = () => {
                   accept="image/jpeg,image/png"
                   onChange={handleImageSelect}
                   style={{
-                    padding: '12px',
-                    border: '2px dashed #e2e8f0',
-                    borderRadius: '8px',
+                    padding: '16px',
+                    border: 'var(--border-width) dashed var(--border-color)',
+                    background: 'var(--bg-card-hover)',
                     width: '100%',
-                    cursor: 'pointer'
+                    cursor: 'pointer',
+                    fontFamily: 'var(--font-mono)'
                   }}
                 />
                 <small>Upload new images to replace current ones. JPEG/PNG only, max 5MB each.</small>
@@ -437,16 +442,17 @@ const EditListing = () => {
                   {imagePreview.map((img, index) => (
                     <div key={index} style={{
                       position: 'relative',
-                      border: '2px solid #ea580c',
-                      borderRadius: '8px',
-                      overflow: 'hidden'
+                      border: 'var(--border-width) solid var(--color-orange)',
+                      boxShadow: '4px 4px 0 var(--color-orange)',
+                      overflow: 'hidden',
+                      background: 'var(--bg-card)'
                     }}>
                       <img
                         src={img.preview}
                         alt={`New Preview ${index + 1}`}
                         style={{
                           width: '100%',
-                          height: '120px',
+                          height: '140px',
                           objectFit: 'cover'
                         }}
                       />
@@ -455,16 +461,21 @@ const EditListing = () => {
                         onClick={() => removeImage(index)}
                         style={{
                           position: 'absolute',
-                          top: '5px',
-                          right: '5px',
-                          background: '#dc2626',
-                          color: 'white',
-                          border: 'none',
-                          borderRadius: '50%',
-                          width: '25px',
-                          height: '25px',
+                          top: '8px',
+                          right: '8px',
+                          background: 'var(--color-pink)',
+                          color: '#000',
+                          border: '4px solid #000',
+                          boxShadow: '2px 2px 0 var(--border-color)',
+                          width: '30px',
+                          height: '30px',
                           cursor: 'pointer',
-                          fontSize: '14px'
+                          fontSize: '16px',
+                          fontWeight: 700,
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          transition: 'var(--transition)'
                         }}
                       >
                         ×
@@ -474,11 +485,14 @@ const EditListing = () => {
                         bottom: '0',
                         left: '0',
                         right: '0',
-                        background: 'rgba(234, 88, 12, 0.9)',
-                        color: 'white',
-                        padding: '4px',
-                        fontSize: '12px',
-                        textAlign: 'center'
+                        background: 'var(--color-orange)',
+                        color: '#000',
+                        padding: '6px',
+                        fontSize: '0.8rem',
+                        fontFamily: 'var(--font-mono)',
+                        fontWeight: 700,
+                        textAlign: 'center',
+                        borderTop: '2px solid var(--border-color)'
                       }}>
                         NEW - {(img.size / 1024 / 1024).toFixed(1)}MB
                       </div>

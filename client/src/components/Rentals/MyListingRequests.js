@@ -607,7 +607,7 @@ const MyListingRequests = () => {
                         
                         <div className="rating-content">
                             <h3>📦 {ratingModal.listingTitle}</h3>
-                            <p style={{ color: 'rgba(255, 255, 255, 0.8)', fontSize: '14px', marginBottom: '20px' }}>
+                            <p style={{ color: '#fff', fontSize: '14px', marginBottom: '20px' }}>
                                 Rate your experience with this renter
                             </p>
                             
